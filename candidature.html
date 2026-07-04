@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candidatures — StageConnect Entreprise</title>
+<style>
+:root{--P:#534AB7;--PL:#EEEDFE;--PM:#7F77DD;--PD:#3C3489;--T:#1D9E75;--TL:#E1F5EE;--A:#BA7517;--AL:#FAEEDA;--RL:#FCEBEB;--RD:#A32D2D;--GL:#EAF3DE;--GD:#27500A;--bd:#e5e5e3;--tx:#1a1a18;--mu:#888780;--bg:#f4f3f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx)}
+.sidebar{width:220px;background:#fff;border-right:1px solid var(--bd);height:100vh;position:fixed;top:0;left:0;padding:1.25rem .875rem;z-index:50}
+.logo{display:flex;align-items:center;gap:8px;margin-bottom:1.75rem}
+.logo-ic{width:30px;height:30px;background:var(--P);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:7px;font-size:13px;color:var(--mu);text-decoration:none;margin-bottom:3px;transition:all .15s}
+.nav-a:hover{background:var(--bg)}
+.nav-a.on{background:var(--PL);color:var(--P);font-weight:600}
+.nav-sep{height:1px;background:var(--bd);margin:.875rem 0}
+.user-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;background:var(--bg);cursor:pointer}
+.av-sm{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.main{margin-left:220px;padding:1.75rem;max-width:980px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:1.375rem}
+.scard{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:.875rem 1.125rem}
+.snum{font-size:24px;font-weight:800;color:var(--tx)}
+.slbl{font-size:11px;color:var(--mu);margin-top:2px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.125rem}
+.fb{padding:6px 13px;border-radius:20px;border:1px solid var(--bd);font-size:12px;cursor:pointer;background:#fff;color:var(--mu);transition:all .2s}
+.fb.on{background:var(--P);color:#fff;border-color:var(--P)}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;gap:3px}
+.bp{background:var(--PL);color:var(--PD)}.bt{background:var(--TL);color:#085041}.ba{background:var(--AL);color:#633806}.br{background:var(--RL);color:var(--RD)}.bg{background:var(--GL);color:var(--GD)}
+.ccard{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:1rem 1.125rem;margin-bottom:.75rem;transition:border-color .2s}
+.ccard:hover{border-color:var(--PM)}
+.chd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;flex-wrap:wrap;gap:8px}
+.cinfo{display:flex;align-items:center;gap:9px}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.cact{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:7px;font-size:12px;cursor:pointer;border:1px solid var(--bd);background:#fff;color:var(--tx);transition:all .2s;text-decoration:none}
+.btn:hover{background:var(--bg)}
+.btn-cursus{background:var(--PL);color:var(--PD);border-color:#AFA9EC;font-weight:600}
+.btn-cursus:hover{background:#CECBF6}
+.btn-ret{background:var(--TL);color:#085041;border-color:var(--T)}
+.btn-ref{color:var(--RD);border-color:#F09595}
+.btn-ref:hover{background:var(--RL)}
+/* Modal cursus */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:620px;max-height:92vh;overflow:hidden;display:flex;flex-direction:column}
+.mhead{padding:1.375rem;border-bottom:1px solid var(--bd);flex-shrink:0}
+.mscroll{overflow-y:auto;flex:1;padding:1.25rem 1.375rem}
+.mfoot{padding:.875rem 1.375rem;border-top:1px solid var(--bd);background:#fff;flex-shrink:0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:1.125rem}
+.stmini{background:var(--bg);border-radius:7px;padding:.75rem;text-align:center}
+.stnum{font-size:19px;font-weight:800}.stlbl{font-size:11px;color:var(--mu);margin-top:2px}
+.cbars{display:flex;align-items:flex-end;gap:7px;height:90px;margin:.875rem 0 .5rem}
+.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar{width:100%;border-radius:3px 3px 0 0;min-height:4px}
+.barval{font-size:10px;font-weight:700}.barlbl{font-size:9px;color:var(--mu)}
+.divider{height:1px;background:var(--bd);margin:1rem 0}
+.slabel{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem}
+.semtbl{width:100%;border-collapse:collapse;font-size:12px}
+.semtbl th{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.4px;padding:5px 8px;text-align:left;border-bottom:1px solid var(--bd)}
+.semtbl td{padding:8px;border-bottom:1px solid var(--bg);vertical-align:middle}
+.semtbl tr:last-child td{border:none}
+.nchip{display:inline-block;padding:2px 9px;border-radius:20px;font-weight:700;font-size:11px}
+.ne{background:var(--TL);color:#085041}.nb{background:var(--PL);color:var(--PD)}.na{background:var(--AL);color:#633806}.np{background:#F1EFE8;color:#5F5E5A}
+/* Cursus général */
+.cg-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--bg)}
+.cg-row:last-child{border:none}
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0;padding:1rem}}
+</style>
+</head>
+<body>
+<nav class="sidebar">
+  <div class="logo"><div class="logo-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><span style="font-size:15px;font-weight:700">StageConnect</span></div>
+  <a href="candidatures.html" class="nav-a on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Candidatures</a>
+  <a href="offres.html" class="nav-a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Nos offres</a>
+  <div class="nav-sep"></div>
+  <div class="user-chip" onclick="deconnecter()"><div class="av-sm" id="nav-av" style="background:#EEEDFE;color:#3C3489">?</div><div><p style="font-size:12px;font-weight:600" id="nav-nom">…</p><p style="font-size:11px;color:#888780">Se déconnecter</p></div></div>
+</nav>
+
+<main class="main">
+  <div style="margin-bottom:1.375rem"><h1 style="font-size:20px;font-weight:700;margin-bottom:2px">Candidatures reçues</h1><p style="font-size:13px;color:#888780">Consultez les dossiers et cursus académiques des candidats.</p></div>
+  <div class="sgrid">
+    <div class="scard"><div class="snum" id="s-tot">—</div><div class="slbl">Total</div></div>
+    <div class="scard"><div class="snum" id="s-new" style="color:var(--A)">—</div><div class="slbl">Nouvelles</div></div>
+    <div class="scard"><div class="snum" id="s-ret" style="color:var(--T)">—</div><div class="slbl">Retenues</div></div>
+    <div class="scard"><div class="snum" id="s-ref" style="color:var(--RD)">—</div><div class="slbl">Refusées</div></div>
+  </div>
+  <div class="filters">
+    <button class="fb on" data-s="" onclick="setF(this)">Toutes</button>
+    <button class="fb" data-s="en_attente" onclick="setF(this)">Nouvelles</button>
+    <button class="fb" data-s="vue"        onclick="setF(this)">Consultées</button>
+    <button class="fb" data-s="retenue"    onclick="setF(this)">Retenues</button>
+    <button class="fb" data-s="refusee"    onclick="setF(this)">Refusées</button>
+  </div>
+  <div id="clist"></div>
+</main>
+
+<!-- Modal cursus -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="mhead" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+      <div>
+        <p style="font-size:15px;font-weight:700" id="m-name">Cursus académique</p>
+        <p style="font-size:12px;color:#888780" id="m-sub"></p>
+      </div>
+      <button onclick="closeModal()" style="background:var(--bg);border:none;border-radius:50%;width:27px;height:27px;cursor:pointer;font-size:13px;color:#888780;flex-shrink:0">✕</button>
+    </div>
+    <div class="mscroll" id="m-body"><div style="text-align:center;padding:2rem;color:#888780">Chargement…</div></div>
+    <div class="mfoot"><button class="btn" onclick="closeModal()">Fermer</button></div>
+  </div>
+</div>
+
+<script src="/stageconnectprojet/js/app.js"></script>
+<script>
+let user = null;
+let tous = [];
+let filtreStatut = '';
+
+(async () => {
+  user = await verifierSession('entreprise');
+  if (!user) return;
+  document.getElementById('nav-nom').textContent = user.nom;
+  document.getElementById('nav-av').textContent  = initiales(user.nom);
+  await charger();
+})();
+
+async function charger() {
+  showLoader('clist');
+  const d = await fetchJ(`${API_CAND}?action=liste`);
+  tous = d.candidatures || [];
+  majStats(tous);
+  afficher(filtreStatut ? tous.filter(c => c.statut === filtreStatut) : tous);
+}
+
+function majStats(liste) {
+  document.getElementById('s-tot').textContent = liste.length;
+  document.getElementById('s-new').textContent = liste.filter(c => c.statut === 'en_attente').length;
+  document.getElementById('s-ret').textContent = liste.filter(c => c.statut === 'retenue').length;
+  document.getElementById('s-ref').textContent = liste.filter(c => c.statut === 'refusee').length;
+}
+
+function setF(btn) {
+  filtreStatut = btn.dataset.s;
+  document.querySelectorAll('.fb').forEach(b => b.classList.toggle('on', b === btn));
+  afficher(filtreStatut ? tous.filter(c => c.statut === filtreStatut) : tous);
+}
+
+function afficher(liste) {
+  if (!liste.length) { document.getElementById('clist').innerHTML = '<div style="text-align:center;padding:3rem;color:#888780;font-size:14px">Aucune candidature dans cette catégorie.</div>'; return; }
+  const COLS = [{bg:'#EEEDFE',txt:'#3C3489'},{bg:'#E1F5EE',txt:'#085041'},{bg:'#FAEEDA',txt:'#633806'}];
+  document.getElementById('clist').innerHTML = liste.map((c, i) => {
+    const col  = COLS[i % COLS.length];
+    const init = initiales(c.nom||'', c.prenom||'');
+    const peutVoir = c.cursus_visible && c.cursus_partage;
+    const statMap = {en_attente:'ba',vue:'bp',retenue:'bt',refusee:'br'};
+    const statLbl = {en_attente:'● Nouveau',vue:'Consulté',retenue:'✓ Retenu',refusee:'Refusé'};
+    return `<div class="ccard">
+      <div class="chd">
+        <div class="cinfo">
+          <div class="av" style="background:${col.bg};color:${col.txt}">${esc(init)}</div>
+          <div>
+            <p style="font-size:14px;font-weight:700">${esc(c.prenom||'')} ${esc(c.nom||'')}</p>
+            <p style="font-size:12px;color:#888780">${esc(c.offre_titre||'')} · ${esc(c.date_rel||'')}</p>
+            <p style="font-size:11px;color:#888780">${esc(c.filiere||'')} — ${esc(c.niveau_actuel||'')}${c.etablissement?' · '+esc(c.etablissement):''}</p>
+          </div>
+        </div>
+        <span class="badge ${statMap[c.statut]||'bp'}">${statLbl[c.statut]||c.statut}</span>
+      </div>
+      ${c.moy_generale ? `<div style="display:flex;align-items:center;gap:5px;padding:7px 10px;background:var(--PL);border-radius:7px;margin-bottom:.75rem">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--P)" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>
+        <span style="font-size:12px;color:var(--PD);font-weight:600">Moyenne générale : ${c.moy_generale}/20</span>
+      </div>` : ''}
+      <div class="cact">
+        ${c.cv_path ? `<a href="${esc(c.cv_path)}" target="_blank" class="btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>CV</a>` : ''}
+        ${peutVoir ? `<button class="btn btn-cursus" onclick="voirCursus(${c.etudiant_id},${c.id},'${esc(c.prenom+' '+c.nom)}')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Voir le cursus</button>` : `<span style="font-size:11px;color:#888780">Cursus non partagé</span>`}
+        ${c.statut!=='retenue' ? `<button class="btn btn-ret" onclick="chStat(${c.id},'retenue')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Retenir</button>` : ''}
+        ${c.statut!=='refusee' ? `<button class="btn btn-ref" onclick="chStat(${c.id},'refusee')">Refuser</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function chStat(cid, statut) {
+  const d = await fetchJ(`${API_CAND}?action=changer_statut`, {method:'POST', body:JSON.stringify({candidature_id:cid, statut})});
+  if (d.success) { toast(statut==='retenue'?'Candidat retenu !':'Candidature refusée'); await charger(); }
+  else toast(d.erreur||'Erreur','err');
+}
+
+async function voirCursus(etudiantId, candidatureId, nom) {
+  document.getElementById('m-name').textContent = `Cursus de ${nom}`;
+  document.getElementById('m-sub').textContent  = 'Parcours académique complet';
+  document.getElementById('m-body').innerHTML   = '<div style="text-align:center;padding:2rem;color:#888780">Chargement…</div>';
+  document.getElementById('overlay').classList.add('open');
+
+  try {
+    const d = await fetchJ(`${API_CUR}?action=cursus_candidat&etudiant_id=${etudiantId}&candidature_id=${candidatureId}`);
+    if (d.erreur) { document.getElementById('m-body').innerHTML = `<div style="text-align:center;padding:2rem;color:#A32D2D">${esc(d.erreur)}</div>`; return; }
+    renderCursusModal(d);
+  } catch(e) { document.getElementById('m-body').innerHTML = '<div style="text-align:center;padding:2rem;color:#A32D2D">Erreur de chargement.</div>'; }
+}
+
+function renderCursusModal(d) {
+  const et = d.etudiant || {};
+  const c  = d.cursus   || {};
+  const sems = d.semestres || [];
+  const init = initiales(et.nom||'', et.prenom||'');
+  const col  = {bg:'#EEEDFE',txt:'#3C3489'};
+
+  // Graphique barres
+  const avecNote = sems.filter(s => s.moyenne);
+  const barsHtml = avecNote.length ? `
+    <div class="slabel">Progression par semestre</div>
+    <div class="cbars">
+      ${avecNote.map(s => {
+        const h   = Math.round((s.moyenne/20)*90);
+        const col = s.moyenne>=16?'var(--T)':s.moyenne>=14?'var(--P)':s.moyenne>=12?'var(--A)':'var(--RD)';
+        return `<div class="barcol"><span class="barval" style="color:${col}">${s.moyenne}</span><div class="bar" style="height:${h}px;background:${col}"></div><span class="barlbl">${esc(s.nom_semestre)}</span></div>`;
+      }).join('')}
+    </div>` : '';
+
+  // Tableau semestres
+  const tableHtml = `
+    <div class="divider"></div>
+    <div class="slabel">Détail des bulletins</div>
+    <table class="semtbl">
+      <thead><tr><th>Semestre</th><th>Année</th><th>Moyenne</th><th>Mention</th><th>Bulletin</th></tr></thead>
+      <tbody>
+        ${sems.map(s => {
+          const nc = s.moyenne>=16?'ne':s.moyenne>=14?'nb':s.moyenne>=12?'na':'np';
+          return `<tr>
+            <td><strong>${esc(s.nom_semestre)}</strong></td>
+            <td style="color:#888780">${esc(s.annee_academique||'—')}</td>
+            <td>${s.moyenne?`<span class="nchip ${nc}">${s.moyenne}/20</span>`:'<span style="color:#888780">—</span>'}</td>
+            <td style="color:#888780;font-size:11px">${esc(s.mention||'—')}</td>
+            <td>${s.bulletin_url?`<a href="${esc(s.bulletin_url)}" target="_blank" style="color:var(--P);font-size:11px;display:flex;align-items:center;gap:3px;text-decoration:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>PDF</a>`:'<span style="color:#888780;font-size:11px">—</span>'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+
+  // Cursus général (bac, collège…)
+  const cgRows = [
+    ['Baccalauréat', c.serie_bac ? `Série ${c.serie_bac}${c.mention_bac?' — '+c.mention_bac:''} (${c.annee_obtention_bac||'—'})` : '—'],
+    ['Lycée', c.lycee || '—'],
+    ['Collège', c.college || '—'],
+    ['École primaire', c.ecole_primaire || '—'],
+    ['Langues', c.langues || '—'],
+    ['Compétences', c.competences || '—'],
+    ['Certifications', c.formations_certifications || '—'],
+  ].filter(([,v]) => v && v !== '—');
+
+  const cgHtml = cgRows.length ? `
+    <div class="divider"></div>
+    <div class="slabel">Parcours complet</div>
+    <div>${cgRows.map(([k,v])=>`<div class="cg-row"><span style="color:#888780">${esc(k)}</span><span style="font-weight:500;text-align:right;max-width:60%">${esc(v)}</span></div>`).join('')}</div>` : '';
+
+  document.getElementById('m-body').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.125rem">
+      <div style="width:48px;height:48px;border-radius:50%;background:${col.bg};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:${col.txt};flex-shrink:0">${esc(init)}</div>
+      <div>
+        <p style="font-size:15px;font-weight:700">${esc((et.prenom||'')+' '+(et.nom||''))}</p>
+        <p style="font-size:12px;color:#888780">${esc(et.filiere||'')} · ${esc(et.etablissement||'')}</p>
+        <p style="font-size:11px;color:#888780;margin-top:1px">${esc(et.cycle_actuel||'')} — ${esc(et.niveau_actuel||'')}</p>
+      </div>
+    </div>
+    <div class="statgrid">
+      <div class="stmini"><div class="stnum" style="color:var(--P)">${d.moy_generale||'—'}<span style="font-size:11px;font-weight:400;color:#888780">/20</span></div><div class="stlbl">Moyenne générale</div></div>
+      <div class="stmini"><div class="stnum">${d.nb_semestres||0}</div><div class="stlbl">Semestres</div></div>
+      <div class="stmini"><div class="stnum" style="font-size:14px">${esc(c.mention_bac||'—')}</div><div class="stlbl">Mention Bac</div></div>
+    </div>
+    ${barsHtml}${tableHtml}${cgHtml}`;
+}
+
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+document.getElementById('overlay').addEventListener('click', e => { if (e.target===e.currentTarget) closeModal(); });
+
+async function fetchJ(url, opts={}) { const r = await fetch(url, opts); return r.json(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon cursus — StageConnect</title>
+<style>
+:root{--P:#534AB7;--PL:#EEEDFE;--PM:#7F77DD;--PD:#3C3489;--T:#1D9E75;--TL:#E1F5EE;--A:#BA7517;--AL:#FAEEDA;--bd:#e5e5e3;--tx:#1a1a18;--mu:#888780;--bg:#f4f3f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx)}
+.sidebar{width:220px;background:#fff;border-right:1px solid var(--bd);height:100vh;position:fixed;top:0;left:0;padding:1.25rem .875rem;z-index:50}
+.logo{display:flex;align-items:center;gap:8px;margin-bottom:1.75rem}
+.logo-ic{width:30px;height:30px;background:var(--P);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:7px;font-size:13px;color:var(--mu);text-decoration:none;margin-bottom:3px;transition:all .15s}
+.nav-a:hover{background:var(--bg)}
+.nav-a.on{background:var(--PL);color:var(--P);font-weight:600}
+.nav-sep{height:1px;background:var(--bd);margin:.875rem 0}
+.user-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;background:var(--bg);cursor:pointer}
+.av-sm{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.main{margin-left:220px;padding:1.75rem;max-width:800px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:1.375rem;margin-bottom:1rem}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.bp{background:var(--PL);color:var(--PD)}.bt{background:var(--TL);color:#085041}.ba{background:var(--AL);color:#633806}
+.slabel{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem;display:block}
+.pbar{height:6px;background:#f0efe9;border-radius:3px;overflow:hidden;margin-top:7px}
+.pfill{height:100%;background:var(--PM);border-radius:3px;transition:width .6s}
+.toggle-wrap{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--bg);border-radius:8px;margin-bottom:1.125rem}
+.toggle{width:34px;height:19px;border-radius:9px;background:var(--T);border:none;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;outline:none}
+.toggle.off{background:var(--bd)}
+.toggle::after{content:'';width:15px;height:15px;background:#fff;border-radius:50%;position:absolute;top:2px;right:2px;transition:.2s}
+.toggle.off::after{right:auto;left:2px}
+.cyblock{border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:1rem}
+.cyhead{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--bg);cursor:pointer;user-select:none}
+.cyhead:hover{background:var(--PL)30}
+.cybody{padding:10px}
+.srow{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--bd);border-radius:7px;margin-bottom:7px;background:#fff;transition:border-color .2s}
+.srow:hover{border-color:var(--PM)}
+.snm{font-size:12px;font-weight:700;min-width:52px}
+.sann{font-size:11px;color:var(--mu);flex:1}
+.snote{width:56px}
+.snote-in{width:100%;font-size:13px;font-weight:700;border:1px solid transparent;border-radius:5px;padding:2px 5px;text-align:center;background:transparent;outline:none}
+.snote-in:focus{border-color:var(--PM);background:var(--PL)}
+.sbtn{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px dashed var(--bd);background:var(--bg);color:var(--mu);white-space:nowrap;transition:all .2s}
+.sbtn:hover{border-color:var(--P);color:var(--P);background:var(--PL)}
+.sbtn.ok{border-style:solid;border-color:var(--T);background:var(--TL);color:#085041}
+.sbtn-v{padding:5px 7px;border:1px solid var(--bd);border-radius:5px;background:#fff;cursor:pointer;font-size:11px;color:var(--mu)}
+.sbtn-v:hover{background:var(--bg)}
+.sview{display:flex;align-items:center;gap:4px;padding:5px 9px;border:1px solid var(--bd);border-radius:6px;font-size:11px;color:var(--mu);text-decoration:none;background:#fff}
+.sview:hover{background:var(--bg)}
+/* Formulaire cursus général */
+.form-section{margin-bottom:1.375rem}
+.fs-title{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:7px}
+.fg{margin-bottom:.875rem}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:4px}
+.fi{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:7px;font-size:13px;background:#fff;color:var(--tx);outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--P)}
+select.fi{cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn-save-form{padding:9px 20px;background:var(--P);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-save-form:hover{background:var(--PD)}
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0;padding:1rem}.row2,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="sidebar">
+  <div class="logo"><div class="logo-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><span style="font-size:15px;font-weight:700">StageConnect</span></div>
+  <a href="recherche.html" class="nav-a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Recherche</a>
+  <a href="cursus.html" class="nav-a on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Mon cursus</a>
+  <a href="candidatures.html" class="nav-a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Mes candidatures</a>
+  <div class="nav-sep"></div>
+  <div class="user-chip" onclick="deconnecter()"><div class="av-sm" id="nav-av" style="background:#EEEDFE;color:#3C3489">?</div><div><p style="font-size:12px;font-weight:600" id="nav-nom">…</p><p style="font-size:11px;color:#888780">Se déconnecter</p></div></div>
+</nav>
+
+<main class="main">
+  <div style="margin-bottom:1.375rem"><h1 style="font-size:20px;font-weight:700;margin-bottom:2px">Mon dossier académique</h1><p style="font-size:13px;color:#888780">Renseignez votre parcours complet et importez vos bulletins de notes.</p></div>
+  <div id="app"><div style="text-align:center;padding:3rem;color:#888780">Chargement…</div></div>
+</main>
+
+<input type="file" id="f-bulletin" accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+
+<script src="/stageconnect/js/app.js"></script>
+<script>
+let user = null;
+let data = null;
+let uploadSid = null;
+
+(async () => {
+  user = await verifierSession('etudiant');
+  if (!user) return;
+  document.getElementById('nav-nom').textContent = (user.prenom+' '+user.nom).trim();
+  document.getElementById('nav-av').textContent  = initiales(user.nom, user.prenom);
+  await charger();
+  document.getElementById('f-bulletin').addEventListener('change', onBulletinSelect);
+})();
+
+async function charger() {
+  try {
+    const d = await fetchJ(`${API_CUR}?action=mon_cursus`);
+    data = d;
+    render(d);
+  } catch(e) { document.getElementById('app').innerHTML = '<div style="text-align:center;padding:3rem;color:#888780">Erreur de chargement.</div>'; }
+}
+
+function render(d) {
+  const p = d.profil || {};
+  const init = initiales(p.nom||'', p.prenom||'');
+  const sems = d.semestres || [];
+  const pct  = calculPct(sems);
+  const moy  = d.moy_generale;
+
+  // Grouper semestres par cycle
+  const parCycle = {};
+  sems.forEach(s => { if (!parCycle[s.cycle]) parCycle[s.cycle] = []; parCycle[s.cycle].push(s); });
+
+  let cyclesHtml = '';
+  Object.entries(parCycle).forEach(([cy, ss]) => {
+    const ok   = ss.filter(s => s.bulletin_path || s.bulletin_url).length;
+    const tot  = ss.length;
+    const stat = p.cycle_actuel === cy ? 'ba' : cy === 'licence' ? 'bt' : 'bp';
+    const lbl  = p.cycle_actuel === cy ? '● En cours' : '✓ Validé';
+    cyclesHtml += `<div class="cyblock">
+      <div class="cyhead" onclick="toggleCy('cy-${cy}','arr-${cy}')">
+        <div><span style="font-size:14px;font-weight:700">${cy.charAt(0).toUpperCase()+cy.slice(1)}</span>
+        <span style="font-size:11px;color:#888780;margin-left:8px">${ok}/${tot} bulletins</span></div>
+        <div style="display:flex;align-items:center;gap:7px"><span class="badge ${stat}">${lbl}</span>
+        <svg id="arr-${cy}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#888780" stroke-width="2" style="transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </div>
+      <div class="cybody" id="cy-${cy}">${ss.map(s => renderSemRow(s)).join('')}</div>
+    </div>`;
+  });
+
+  // Formulaire cursus général
+  const c = d.cursus || {};
+  const formHtml = `
+  <div class="card">
+    <span class="slabel">Informations générales du parcours</span>
+    <div class="form-section">
+      <div class="fs-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Primaire</div>
+      <div class="row3">
+        <div class="fg"><label class="fl">École</label><input class="fi" id="c-ep" value="${esc(c.ecole_primaire||'')}"></div>
+        <div class="fg"><label class="fl">Années</label><input class="fi" id="c-ap" value="${esc(c.annee_primaire||'')}"></div>
+        <div class="fg"><label class="fl">Diplôme</label><input class="fi" id="c-dp" placeholder="CFEE" value="${esc(c.diplome_primaire||'')}"></div>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="fs-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Collège</div>
+      <div class="row3">
+        <div class="fg"><label class="fl">Collège</label><input class="fi" id="c-co" value="${esc(c.college||'')}"></div>
+        <div class="fg"><label class="fl">Années</label><input class="fi" id="c-aco" value="${esc(c.annee_college||'')}"></div>
+        <div class="fg"><label class="fl">Diplôme</label><input class="fi" id="c-dco" placeholder="BFEM" value="${esc(c.diplome_college||'')}"></div>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="fs-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Lycée / Baccalauréat</div>
+      <div class="row2">
+        <div class="fg"><label class="fl">Lycée</label><input class="fi" id="c-ly" value="${esc(c.lycee||'')}"></div>
+        <div class="fg"><label class="fl">Années lycée</label><input class="fi" id="c-aly" value="${esc(c.annee_lycee||'')}"></div>
+      </div>
+      <div class="row3">
+        <div class="fg"><label class="fl">Série Bac</label><input class="fi" id="c-sb" placeholder="S, L, ES…" value="${esc(c.serie_bac||'')}"></div>
+        <div class="fg"><label class="fl">Mention</label>
+          <select class="fi" id="c-mb">
+            <option value="">—</option>
+            ${['Passable','Assez Bien','Bien','Très Bien'].map(m=>`<option${c.mention_bac===m?' selected':''}>${m}</option>`).join('')}
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Année obtention</label><input class="fi" id="c-ab" placeholder="2020" value="${esc(c.annee_obtention_bac||'')}"></div>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="fs-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Licence</div>
+      <div class="row2">
+        <div class="fg"><label class="fl">Établissement</label><input class="fi" id="c-el" value="${esc(c.etablissement_licence||'')}"></div>
+        <div class="fg"><label class="fl">Filière</label><input class="fi" id="c-fl" value="${esc(c.filiere_licence||'')}"></div>
+      </div>
+      <div class="row2">
+        <div class="fg"><label class="fl">Niveau atteint</label>
+          <select class="fi" id="c-nl"><option value="">—</option>${['L1','L2','L3'].map(v=>`<option${c.niveau_licence===v?' selected':''}>${v}</option>`).join('')}</select>
+        </div>
+        <div class="fg"><label class="fl">Années</label><input class="fi" id="c-al" value="${esc(c.annee_licence||'')}"></div>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="fs-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Master</div>
+      <div class="row2">
+        <div class="fg"><label class="fl">Établissement</label><input class="fi" id="c-em" value="${esc(c.etablissement_master||'')}"></div>
+        <div class="fg"><label class="fl">Filière</label><input class="fi" id="c-fm" value="${esc(c.filiere_master||'')}"></div>
+      </div>
+      <div class="row2">
+        <div class="fg"><label class="fl">Niveau atteint</label>
+          <select class="fi" id="c-nm"><option value="">—</option>${['M1','M2'].map(v=>`<option${c.niveau_master===v?' selected':''}>${v}</option>`).join('')}</select>
+        </div>
+        <div class="fg"><label class="fl">Années</label><input class="fi" id="c-am" value="${esc(c.annee_master||'')}"></div>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="fs-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Autres</div>
+      <div class="fg"><label class="fl">Formations & certifications</label><textarea class="fi" id="c-fc" rows="2">${esc(c.formations_certifications||'')}</textarea></div>
+      <div class="fg"><label class="fl">Compétences</label><input class="fi" id="c-comp" value="${esc(c.competences||'')}"></div>
+      <div class="fg"><label class="fl">Langues</label><input class="fi" id="c-lg" value="${esc(c.langues||'')}"></div>
+    </div>
+    <button class="btn-save-form" onclick="saveCursus()">Enregistrer le parcours</button>
+  </div>`;
+
+  document.getElementById('app').innerHTML = `
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:.875rem">
+        <div style="width:48px;height:48px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#3C3489;flex-shrink:0">${init}</div>
+        <div style="flex:1">
+          <p style="font-size:15px;font-weight:700">${esc(p.prenom||'')} ${esc(p.nom||'')}</p>
+          <p style="font-size:12px;color:#888780">${esc(p.filiere||'')} · ${esc(p.etablissement||'')}</p>
+        </div>
+        ${moy ? `<div style="text-align:center"><span style="font-size:24px;font-weight:800;color:var(--P)">${moy}</span><span style="font-size:12px;color:#888780">/20</span><p style="font-size:11px;color:#888780">Moy. générale</p></div>` : ''}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;color:#888780">Complétion du dossier</span>
+        <span style="font-size:12px;font-weight:700;color:var(--P)">${pct}%</span>
+      </div>
+      <div class="pbar"><div class="pfill" style="width:${pct}%"></div></div>
+    </div>
+
+    <div class="card">
+      <span class="slabel">Visibilité</span>
+      <div class="toggle-wrap">
+        <div style="flex:1">
+          <p style="font-size:13px;font-weight:600">Partager mon cursus avec les entreprises</p>
+          <p style="font-size:12px;color:#888780;margin-top:2px">Les entreprises pourront consulter vos bulletins lorsque vous postulez.</p>
+        </div>
+        <button class="toggle${p.cursus_visible?'':' off'}" id="tog-vis" onclick="toggleVis()"></button>
+      </div>
+    </div>
+
+    <span class="slabel">Bulletins par semestre</span>
+    ${cyclesHtml}
+    ${formHtml}`;
+}
+
+function renderSemRow(s) {
+  const hasB = !!(s.bulletin_path || s.bulletin_url);
+  const url  = s.bulletin_url || s.bulletin_path || '';
+  const nc   = s.moyenne >= 16 ? '#085041' : s.moyenne >= 14 ? 'var(--P)' : s.moyenne >= 12 ? 'var(--A)' : '#A32D2D';
+  return `<div class="srow" id="sr-${s.id}">
+    <span class="snm">${esc(s.nom_semestre)}</span>
+    <span class="sann">${esc(s.annee_academique||'—')}</span>
+    <div class="snote">
+      <input class="snote-in" type="number" min="0" max="20" step="0.1"
+        value="${s.moyenne||''}" placeholder="—"
+        style="color:${nc}"
+        onblur="saveNote(${s.id},this.value)"
+        title="Cliquer pour modifier">
+    </div>
+    <span style="font-size:11px;color:#888780;min-width:70px">${esc(s.mention||'')}</span>
+    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+      ${hasB ? `<a href="${esc(url)}" target="_blank" class="sview"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Voir</a>` : ''}
+      <button class="sbtn${hasB?' ok':''}" onclick="prepUpload(${s.id})">
+        ${hasB
+          ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Importé'
+          : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Importer'}
+      </button>
+      <button class="sbtn-v" onclick="toggleVisSem(${s.id},${s.visible})" title="${s.visible?'Masquer':'Afficher'}">${s.visible?'👁':'🙈'}</button>
+    </div>
+  </div>`;
+}
+
+function toggleCy(bodyId, arrId) {
+  const b = document.getElementById(bodyId);
+  const a = document.getElementById(arrId);
+  const hidden = b.style.display === 'none';
+  b.style.display = hidden ? 'block' : 'none';
+  a.style.transform = hidden ? '' : 'rotate(-90deg)';
+}
+
+// ---- Upload bulletin ----
+function prepUpload(sid) { uploadSid = sid; document.getElementById('f-bulletin').click(); }
+async function onBulletinSelect(e) {
+  const file = e.target.files[0];
+  if (!file || !uploadSid) return;
+  if (file.size > 5*1024*1024) { toast('Fichier trop volumineux (max 5 Mo)','err'); return; }
+  const fd = new FormData();
+  fd.append('bulletin', file);
+  fd.append('semestre_id', uploadSid);
+  const btn = document.querySelector(`#sr-${uploadSid} .sbtn`);
+  if (btn) { btn.textContent = 'Envoi…'; btn.style.opacity = '.5'; }
+  try {
+    const d = await fetchJ(`${API_CUR}?action=upload_bulletin`, {method:'POST', body:fd});
+    if (d.erreur) { toast(d.erreur,'err'); return; }
+    toast('Bulletin importé !');
+    await charger();
+  } catch(err) { toast('Erreur réseau','err'); }
+  uploadSid = null; e.target.value = '';
+}
+
+// ---- Sauvegarder note ----
+async function saveNote(sid, val) {
+  const m = val === '' ? null : parseFloat(val);
+  if (m !== null && (isNaN(m) || m < 0 || m > 20)) { toast('Moyenne invalide (0-20)','err'); return; }
+  try {
+    const d = await fetchJ(`${API_CUR}?action=update_semestre`, {method:'POST', body:JSON.stringify({semestre_id:sid, moyenne:m})});
+    if (d.success) toast('Moyenne enregistrée');
+    else toast(d.erreur||'Erreur','err');
+  } catch(err) { toast('Erreur réseau','err'); }
+}
+
+// ---- Toggle visibilité cursus ----
+async function toggleVis() {
+  const btn = document.getElementById('tog-vis');
+  const cur = !btn.classList.contains('off');
+  btn.classList.toggle('off', cur);
+  try {
+    await fetchJ(`${API_CUR}?action=toggle_visibilite`, {method:'POST', body:JSON.stringify({visible: cur ? 0 : 1})});
+    toast(cur ? 'Cursus masqué' : 'Cursus visible');
+  } catch(err) { toast('Erreur','err'); btn.classList.toggle('off', !cur); }
+}
+
+// ---- Toggle visibilité semestre ----
+async function toggleVisSem(sid, cur) {
+  const nv = cur ? 0 : 1;
+  try {
+    await fetchJ(`${API_CUR}?action=update_semestre`, {method:'POST', body:JSON.stringify({semestre_id:sid, visible:nv})});
+    toast(nv ? 'Semestre visible' : 'Semestre masqué');
+    await charger();
+  } catch(err) { toast('Erreur','err'); }
+}
+
+// ---- Sauvegarder infos cursus général ----
+async function saveCursus() {
+  const body = {
+    ecole_primaire: v('c-ep'), annee_primaire: v('c-ap'), diplome_primaire: v('c-dp'),
+    college: v('c-co'), annee_college: v('c-aco'), diplome_college: v('c-dco'),
+    lycee: v('c-ly'), annee_lycee: v('c-aly'), serie_bac: v('c-sb'),
+    mention_bac: v('c-mb'), annee_obtention_bac: v('c-ab'),
+    etablissement_licence: v('c-el'), filiere_licence: v('c-fl'),
+    niveau_licence: v('c-nl'), annee_licence: v('c-al'),
+    etablissement_master: v('c-em'), filiere_master: v('c-fm'),
+    niveau_master: v('c-nm'), annee_master: v('c-am'),
+    formations_certifications: v('c-fc'), competences: v('c-comp'), langues: v('c-lg'),
+  };
+  try {
+    const d = await fetchJ(`${API_CUR}?action=update_infos`, {method:'POST', body:JSON.stringify(body)});
+    if (d.success) toast('Parcours enregistré !');
+    else toast(d.erreur||'Erreur','err');
+  } catch(err) { toast('Erreur réseau','err'); }
+}
+
+function v(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function calculPct(sems) {
+  if (!sems.length) return 0;
+  const ok = sems.filter(s => s.bulletin_path || s.bulletin_url).length;
+  return Math.round((ok / sems.length) * 100);
+}
+async function fetchJ(url, opts={}) {
+  const res = await fetch(url, opts);
+  return res.json();
+}
+</script>
+</body>
+</html>
